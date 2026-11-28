@@ -8,6 +8,8 @@ RUN ./gradlew clean bootJar -x test
 
 # Fase de ejecución
 FROM eclipse-temurin:21-jre-alpine
+# Cliente de PostgreSQL (pg_dump y psql) para los respaldos
+RUN apk add --no-cache postgresql-client
 WORKDIR /app
 COPY --from=build /app/build/libs/app.jar app.jar
 EXPOSE 8080
